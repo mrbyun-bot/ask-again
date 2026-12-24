@@ -1,4 +1,24 @@
 {
-  "설명": "젠랭크 카테고리를 찾을 때 쓰는 이름. 고른 분야만 받아서 전체 색인을 다시 배포하지 않습니다.",
-  "names": ["공기청정기","로봇청소기","무선 이어폰","노트북","스마트워치","태블릿","모니터","김치냉장고","에어프라이어","건조기","세탁기","커피머신","전기밥솥","정수기","매트리스","사무용 의자","카시트","유모차","기저귀","강아지 사료","고양이 사료","선크림","샴푸","치약","종합비타민","유산균","홍삼","런닝화","등산화","캐리어","텐트","신용카드","자동차보험","인터넷 은행","이사","배달 앱","영어 회화 앱","가계부 앱","노트 앱","비밀번호 관리자"]
+  "설명": "자료를 받을 분야. 전체 색인을 다시 배포하지 않도록 생활에서 많이 고르는 분야만 둡니다.",
+  "perCategory": 4,
+  "categories": {
+    "products-home-air": "공기청정기 및 냉난방 가전",
+    "products-home-vacuums": "청소기 및 로봇청소기",
+    "products-electronics-computers": "컴퓨터 및 노트북",
+    "products-electronics-wearables": "웨어러블 및 스마트워치",
+    "products-electronics-phones": "스마트폰 및 태블릿",
+    "products-baby-safety": "베이비 모니터 및 안전용품",
+    "products-home-coffee-machines": "커피머신",
+    "products-home-water-purifiers": "정수기",
+    "products-home-mattresses": "매트리스",
+    "products-baby-strollers": "유모차 및 카시트",
+    "products-baby-diapering": "기저귀 및 물티슈",
+    "products-pets-dog-food": "강아지 사료 및 간식",
+    "products-pets-cat-food": "고양이 사료 및 간식",
+    "products-fashion-luggage": "캐리어 및 여행가방",
+    "services-financial-creditcards": "신용카드",
+    "services-logistics": "이사 및 물류 서비스",
+    "software-productivity-notes": "메모 및 노트 앱",
+    "software-security-passwords": "비밀번호 관리자"
+  }
 }

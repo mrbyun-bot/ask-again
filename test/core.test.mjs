@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { find, guess, rate, tier, unknown } from '../site/core.js'
-import { shrink } from '../scripts/lib.mjs'
+import { plan, shrink } from '../scripts/lib.mjs'
 
 const B = (name, m = 5, n = 10) => ({ name, slug: name, m, n, by: [[m, n]] })
 const names = (t, b) => find(t, b).map((h) => b[h.i].name)
@@ -38,13 +38,21 @@ test('비율과 구간', () => {
   assert.equal(rate({ by: [[0, 0]], m: 0, n: 0 }), null)
   assert.deepEqual([0.5, 0.2, 0.19].map(tier), ['often', 'some', 'rare'])
 })
-test('API 응답을 줄일 때 관찰용 AI는 빼고, 말이 안 되는 값은 막습니다', () => {
-  const d = (m) => ({
-    window: { from_week: 'a', to_week: 'b' },
-    surfaces: [{ model_id: 'x', name: 'X', role: 'scored' }, { model_id: 'y', name: 'Y', role: 'observed' }],
-    rows: [{ name: '가', slug: 'ga', cells: [{ model_id: 'x', trials: 8, mentions: m }, { model_id: 'y', trials: 99, mentions: 99 }] }],
-  })
-  const c = shrink('k', '분야', d(3))
-  assert.deepEqual([c.ai, c.brands[0].m, c.brands[0].n], [['X'], 3, 8])
-  assert.throws(() => shrink('k', '분야', d(9)))
+const res = (m) => ({
+  question: { slug: 'q', text: '질문' }, models: [{ model_id: 'x', name: 'X', weight: 1 }, { model_id: 'y', name: 'Y', weight: 1 }, { model_id: 'z', name: 'Z', weight: 0 }],
+  entities: ['a', 'b', 'c'].map((id) => ({ id, slug: id, name: id })),
+  cells_4w: { from_week: '2026-11-29', to_week: '2026-12-20', cells: [
+    { model_id: 'x', entity_id: 'a', trials: 4, mentions: m }, { model_id: 'x', entity_id: 'b', trials: 4, mentions: 1 }, { model_id: 'x', entity_id: 'c', trials: 4, mentions: 1 },
+    { model_id: 'y', entity_id: 'a', trials: 8, mentions: 2 }, { model_id: 'z', entity_id: 'a', trials: 99, mentions: 99 }] },
+})
+test('질문 기록을 줄일 때 안 나온 AI의 답변 수도 세고, 관찰용 AI는 뺍니다', () => {
+  const q = shrink({ key: 'k', name: '분야' }, res(3), '2026-12-24')
+  assert.equal(q.n, 12); assert.deepEqual(q.ai, [{ name: 'X', n: 4 }, { name: 'Y', n: 8 }])
+  assert.deepEqual(q.brands.map((b) => [b.name, b.m, b.by]), [['a', 5, [3, 2]], ['b', 1, [1, 0]], ['c', 1, [1, 0]]])
+  assert.throws(() => shrink({}, res(9), '2026-12-24'))
+})
+test('못 받은 질문부터 분야를 돌아가며 받습니다', () => {
+  const l = [{ key: 'a', questions: ['a1', 'a2'] }, { key: 'b', questions: ['b1', 'b2'] }]
+  const have = [{ slug: 'a1', fetched: '2026-12-23' }, { slug: 'b1', fetched: '2026-12-10' }]
+  assert.deepEqual(plan(l, have, '2026-12-24', 2).map((j) => j.slug), ['a2', 'b2', 'b1'])
 })

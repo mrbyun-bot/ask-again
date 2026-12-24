@@ -1,24 +1,30 @@
-// 받은 답변 수(trials)와 이름이 나온 답변 수(mentions)만으로 계산합니다. 순위나 점수는 만들지 않습니다.
-export function normalize(s) {
-  return String(s ?? '').normalize('NFKC').toLowerCase().replace(/[\s\-_.·'’"“”®™]/g, '')
+// 질문 하나를 4주 동안 되풀이해 물은 결과에서, AI마다 답변 수와 이름이 나온 답변 수만 남깁니다.
+export function shrink(cat, res, today, top = 30) {
+  const q = res.question, w = res.cells_4w
+  const used = res.models.filter((m) => m.weight > 0)
+  const cells = (w?.cells ?? []).filter((c) => used.some((m) => m.model_id === c.model_id))
+  // 이름이 한 번도 안 나온 AI는 칸이 없으므로, 그 AI의 답변 수는 같은 AI의 다른 칸에서 가져옵니다.
+  const trials = Object.fromEntries(used.map((m) => [m.model_id, Math.max(0, ...cells.filter((c) => c.model_id === m.model_id).map((c) => c.trials))]))
+  const ais = used.filter((m) => trials[m.model_id] > 0)
+  const n = ais.reduce((a, m) => a + trials[m.model_id], 0)
+  if (!n) throw new Error('4주 기록이 없습니다')
+  const brands = res.entities.map((e) => {
+    const by = ais.map((m) => cells.find((c) => c.model_id === m.model_id && c.entity_id === e.id)?.mentions ?? 0)
+    by.forEach((x, i) => { if (!(x >= 0 && x <= trials[ais[i].model_id])) throw new Error(`${e.slug}: 나온 횟수가 답변 수와 맞지 않습니다`) })
+    return { name: e.name, slug: e.slug, by, m: by.reduce((a, b) => a + b, 0) }
+  }).filter((b) => b.m > 0).sort((a, b) => b.m - a.m || a.name.localeCompare(b.name, 'ko')).slice(0, top)
+  if (brands.length < 3) throw new Error('이름이 3개보다 적습니다')
+  return { slug: q.slug, text: q.text, key: cat.key, cat: cat.name, from: w.from_week, to: w.to_week, fetched: today,
+    ai: ais.map((m) => ({ name: m.name, n: trials[m.model_id] })), n, brands }
 }
 
-// API 응답 한 건을 화면에 필요한 값으로 줄입니다. 점수 산정에 쓰이는 AI(scored)만 셉니다.
-export function shrink(key, name, data, top = 30) {
-  const used = data.surfaces.filter((s) => s.role === 'scored')
-  if (!used.length) throw new Error(`${key}: 측정에 쓰인 AI가 없습니다`)
-  const brands = data.rows.slice(0, top).map((r) => {
-    const by = used.map((s) => {
-      const c = r.cells.find((x) => x.model_id === s.model_id)
-      return c ? [c.mentions, c.trials] : [0, 0]
-    })
-    return {
-      name: r.name, slug: r.slug, by,
-      m: by.reduce((a, b) => a + b[0], 0), n: by.reduce((a, b) => a + b[1], 0),
-    }
-  }).filter((b) => b.n > 0)
-  for (const b of brands) {
-    if (b.m > b.n || b.by.some(([m, n]) => m > n || m < 0)) throw new Error(`${key}/${b.slug}: 나온 횟수가 답변 수보다 많습니다`)
-  }
-  return { key, name, from: data.window.from_week, to: data.window.to_week, ai: used.map((s) => s.name), brands }
+// 한 번도 못 받은 질문이 먼저이고, 분야마다 고르게 받습니다. 6일이 안 지난 것은 다시 받지 않습니다.
+export function plan(lists, have, today, per) {
+  const age = (d) => (Date.parse(today) - Date.parse(d)) / 864e5
+  const jobs = []
+  for (const l of lists) l.questions.slice(0, per).forEach((slug, i) => {
+    const old = have.find((x) => x.slug === slug)
+    if (!old || age(old.fetched) >= 6) jobs.push({ key: l.key, name: l.name, slug, round: old ? 100 + i : i })
+  })
+  return jobs.sort((a, b) => a.round - b.round)
 }
