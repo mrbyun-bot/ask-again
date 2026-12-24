@@ -1,1 +1,240 @@
-[]
+[
+ {
+  "key": "products-home-air",
+  "name": "공기청정기 및 냉난방 가전",
+  "questions": [
+   "home-air-best-humidity",
+   "air-purifiers-offer-value-money-ko",
+   "home-air-best-fan",
+   "home-air-best-pet",
+   "home-air-best-portable",
+   "home-air-transactional-maintenance",
+   "home-air-best-large-space",
+   "home-air-best-heating"
+  ]
+ },
+ {
+  "key": "products-home-vacuums",
+  "name": "청소기 및 로봇청소기",
+  "questions": [
+   "home-vacuums-best-cordless-stick",
+   "home-vacuums-best-robot-vacuum",
+   "budget-friendly-vacuum-cleaners-ko",
+   "home-vacuums-best-wet-dry-mop",
+   "home-vacuums-best-general",
+   "home-vacuums-best-bed-cleaning",
+   "home-vacuums-best-cordless-stick-2",
+   "home-vacuums-transactional-cordless-stick"
+  ]
+ },
+ {
+  "key": "products-electronics-computers",
+  "name": "컴퓨터 및 노트북",
+  "questions": [
+   "electronics-computers-best-general",
+   "budget-laptops-strong-performance-ko",
+   "electronics-computers-best-general-2",
+   "laptops-everyday-productivity-ko",
+   "laptops-software-development-ko",
+   "electronics-computers-best-general-4",
+   "electronics-computers-best-general-3"
+  ]
+ },
+ {
+  "key": "products-electronics-wearables",
+  "name": "웨어러블 및 스마트워치",
+  "questions": [
+   "electronics-wearables-best-general",
+   "electronics-wearables-best-general-3",
+   "electronics-wearables-best-general-4",
+   "electronics-wearables-best-general-5",
+   "electronics-wearables-best-general-2"
+  ]
+ },
+ {
+  "key": "products-electronics-phones",
+  "name": "스마트폰 및 태블릿",
+  "questions": [
+   "electronics-phones-best-general-2",
+   "electronics-phones-best-general-3",
+   "smartphones-available-today-ko",
+   "electronics-phones-best-general-4",
+   "electronics-phones-best-general-6",
+   "electronics-phones-best-general",
+   "electronics-phones-best-general-5"
+  ]
+ },
+ {
+  "key": "products-baby-safety",
+  "name": "베이비 모니터 및 안전용품",
+  "questions": [
+   "baby-monitors-offer-value-money-ko",
+   "baby-safety-best-baby-cam-2",
+   "baby-safety-best-socket-cover",
+   "baby-monitors-ko",
+   "baby-safety-best-corner-guard",
+   "baby-safety-best-baby-cam",
+   "baby-safety-best-safety-gate",
+   "babyproofing-product-brands-trusted-ko"
+  ]
+ },
+ {
+  "key": "products-home-coffee-machines",
+  "name": "커피머신",
+  "questions": [
+   "home-coffee-machines-best-fully-automatic",
+   "budget-coffee-machines-ko",
+   "coffee-machines-overall-ko",
+   "espresso-machines-home-baristas-ko",
+   "home-coffee-machines-best-drip-filter",
+   "home-coffee-machines-transactional-capsule",
+   "home-coffee-machines-best-semi-automatic",
+   "home-coffee-machines-best-office-use"
+  ]
+ },
+ {
+  "key": "products-home-water-purifiers",
+  "name": "정수기",
+  "questions": [
+   "home-water-purifiers-best-general-2",
+   "home-water-purifiers-best-general",
+   "home-water-purifiers-best-general-3",
+   "home-water-purifiers-best-general-4",
+   "home-water-purifiers-transactional-general",
+   "home-water-purifiers-best-general-5"
+  ]
+ },
+ {
+  "key": "products-home-mattresses",
+  "name": "매트리스",
+  "questions": [
+   "mattresses-overall-ko",
+   "affordable-mattresses-ko",
+   "home-mattresses-best-topper",
+   "mattress-brands-back-pain",
+   "home-mattresses-best-latex",
+   "home-mattresses-best-motion-bed",
+   "home-mattresses-transactional-memory-foam",
+   "home-mattresses-best-spring"
+  ]
+ },
+ {
+  "key": "products-baby-strollers",
+  "name": "유모차 및 카시트",
+  "questions": [
+   "baby-strollers-best-strollers",
+   "baby-strollers-best-safety-and-installation",
+   "baby-strollers-best-strollers-2",
+   "lightweight-strollers-travel-ko",
+   "baby-strollers-best-car-seats",
+   "strollers-offer-value-money-ko",
+   "strollers-car-seats-ko",
+   "baby-strollers-best-twin-strollers"
+  ]
+ },
+ {
+  "key": "products-baby-diapering",
+  "name": "기저귀 및 물티슈",
+  "questions": [
+   "baby-diapering-best-newborn",
+   "diaper-brands-overall-ko",
+   "diapers-offer-value-money-ko",
+   "diapers-wipes-sensitive-skin-ko",
+   "baby-diapering-best-overnight",
+   "baby-diapering-best-thick-wipes",
+   "baby-diapering-best-safe-wipes",
+   "baby-diapering-best-pant-type"
+  ]
+ },
+ {
+  "key": "products-pets-dog-food",
+  "name": "강아지 사료 및 간식",
+  "questions": [
+   "pets-dog-food-best-hypoallergenic-food",
+   "budget-friendly-dog-food-brands-ko",
+   "pets-dog-food-best-puppy-food",
+   "dog-food-brands-trusted-ko",
+   "pets-dog-food-best-hypoallergenic-food-2",
+   "dog-foods-senior-dogs-ko",
+   "pets-dog-food-best-wet-food",
+   "pets-dog-food-best-healthy-treats-2"
+  ]
+ },
+ {
+  "key": "products-pets-cat-food",
+  "name": "고양이 사료 및 간식",
+  "questions": [
+   "cat-food-brands-trusted-ko",
+   "affordable-cat-food-brands-ko",
+   "pets-cat-food-best-kitten-food",
+   "pets-cat-food-best-wet-food",
+   "pets-cat-food-best-cat-treats",
+   "pets-cat-food-best-urinary-care",
+   "pets-cat-food-transactional-cat-treats",
+   "pets-cat-food-best-hairball-control"
+  ]
+ },
+ {
+  "key": "products-fashion-luggage",
+  "name": "캐리어 및 여행가방",
+  "questions": [
+   "fashion-luggage-best-general",
+   "budget-friendly-suitcases-ko",
+   "fashion-luggage-best-size-capacity",
+   "fashion-luggage-best-material-durability",
+   "carry-suitcases-frequent-flyers-ko",
+   "fashion-luggage-transactional-size-capacity",
+   "fashion-luggage-best-zipper-frame",
+   "fashion-luggage-best-wheel-noise"
+  ]
+ },
+ {
+  "key": "services-financial-creditcards",
+  "name": "신용카드",
+  "questions": [
+   "credit-cards-offer-rewards-ko",
+   "financial-creditcards-best-general-6",
+   "financial-creditcards-best-general-2",
+   "financial-creditcards-best-general",
+   "financial-creditcards-best-general-5",
+   "financial-creditcards-best-general-4",
+   "financial-creditcards-best-general-3",
+   "financial-creditcards-best-general-7"
+  ]
+ },
+ {
+  "key": "services-logistics",
+  "name": "이사 및 물류 서비스",
+  "questions": [
+   "logistics-moving-transactional-small-moving",
+   "logistics-courier-transactional-convenience-store",
+   "logistics-moving-transactional-packing-moving",
+   "logistics-moving-best-packing-moving",
+   "logistics-courier-best-convenience-store",
+   "moving-companies-trusted-ko",
+   "courier-parcel-delivery-services-ko",
+   "logistics-best-general"
+  ]
+ },
+ {
+  "key": "software-productivity-notes",
+  "name": "메모 및 노트 앱",
+  "questions": [
+   "note-taking-apps-2-ko",
+   "note-taking-apps-students-ko",
+   "note-taking-apps-offer-features-free-ko",
+   "productivity-notes-best-general-3",
+   "productivity-notes-best-general-2",
+   "productivity-notes-best-general"
+  ]
+ },
+ {
+  "key": "software-security-passwords",
+  "name": "비밀번호 관리자",
+  "questions": [
+   "password-managers-offer-value-ko",
+   "trusted-password-managers-ko",
+   "password-managers-families-ko"
+  ]
+ }
+]
