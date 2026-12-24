@@ -37,15 +37,20 @@ export function find(text, brands) {
   return hits.sort((a, b) => a.from - b.from)
 }
 
-export function guess(text, categories) {
+const pairs = (t) => { const { s } = squash(t.replace(/추천(해|좀)?\s*(줘|주세요|해줘)?|알려\s*줘|어떤\s*게|좋을까요?|[?!,]/g, ' ')); return new Set(Array.from({ length: Math.max(0, s.length - 1) }, (_, i) => s.slice(i, i + 2))) }
+
+// 물어본 문장이 비슷할수록, 답에 나온 이름이 많이 겹칠수록 가까운 질문입니다.
+export function guess(asked, text, questions) {
+  const a = pairs(asked), t = pairs(text)
   let best = null
-  const flat = text.replace(/\s/g, '')
-  for (const c of categories) {
-    const n = new Set(find(text, c.brands).map((h) => h.i)).size
-    const score = n + (flat.includes(c.name.replace(/\s/g, '')) ? 2.5 : 0)
-    if (score && (!best || score > best.score)) best = { c, score, n }
+  for (const q of questions) {
+    const p = pairs(q.text), share = (x) => (p.size ? [...p].filter((w) => x.has(w)).length / p.size : 0)
+    const names = new Set(find(text, q.brands).map((h) => h.i)).size
+    const like = a.size ? share(a) : 0
+    const score = names + like * 8 + share(t) * 2
+    if ((names || like >= 0.3) && (!best || score > best.score)) best = { q, score }
   }
-  return best?.c ?? null
+  return best?.q ?? null
 }
 
 // 번호나 글머리표로 시작하는데 아는 이름이 없는 줄은 기록에 없는 이름일 수 있어 따로 알립니다.
@@ -61,9 +66,9 @@ export function unknown(text, hits) {
   return [...new Set(out)]
 }
 
-export function rate(brand, ai = -1) {
-  const [m, n] = ai < 0 ? [brand.m, brand.n] : brand.by[ai]
-  if (!n) return null
+// 답변 n건 중 m건에 나왔을 때의 비율과 95% 신뢰구간(윌슨 구간)
+export function rate(q, brand, ai = -1) {
+  const m = ai < 0 ? brand.m : brand.by[ai], n = ai < 0 ? q.n : q.ai[ai].n
   const z2 = 1.96 ** 2, p = m / n, d = 1 + z2 / n
   const mid = (p + z2 / (2 * n)) / d, half = (1.96 * Math.sqrt((p * (1 - p)) / n + z2 / (4 * n * n))) / d
   return { m, n, p, lo: Math.max(0, mid - half), hi: Math.min(1, mid + half) }

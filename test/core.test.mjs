@@ -23,19 +23,20 @@ test('영어 낱말 속 이름은 세지 않습니다', () => {
 test('괄호 안 이름으로도 찾습니다', () => {
   assert.deepEqual(names('Gana 추천', [B('가나전자 (Gana)')]), ['가나전자 (Gana)'])
 })
-test('분야를 고릅니다', () => {
-  const cs = [{ name: '가', brands: [B('하나둘')] }, { name: '나', brands: [B('셋넷'), B('다섯')] }]
-  assert.equal(guess('셋넷 다섯 하나둘', cs).name, '나')
-  assert.equal(guess('아무것도 없음', cs), null)
+test('물은 문장과 답의 이름으로 가까운 질문을 고릅니다', () => {
+  const qs = [{ text: '조용한 청소기 추천해 줘', brands: [B('하나둘')] }, { text: '강아지 사료 추천해 줘', brands: [B('셋넷'), B('다섯')] }]
+  assert.equal(guess('', '셋넷 다섯 하나둘', qs).text, qs[1].text)
+  assert.equal(guess('조용한 청소기 뭐가 좋아?', '모르는 이름', qs).text, qs[0].text)
+  assert.equal(guess('', '아무것도 없음', qs), null)
 })
 test('기록에 없는 목록 이름을 알립니다', () => {
   const t = '1. 가나전자: 조용함\n2. 모르는곳 - 저렴함\n- 필터는 자주 바꾸세요.'
   assert.deepEqual(unknown(t, find(t, [B('가나전자')])), ['모르는곳'])
 })
 test('비율과 구간', () => {
-  const r = rate(B('가', 5, 10))
+  const q = { n: 10, ai: [{ n: 4 }] }, r = rate(q, { m: 5, by: [4] })
   assert.equal(r.p, 0.5); assert.ok(r.lo > 0.23 && r.lo < 0.24 && r.hi > 0.76 && r.hi < 0.77)
-  assert.equal(rate({ by: [[0, 0]], m: 0, n: 0 }), null)
+  assert.equal(rate(q, { m: 5, by: [4] }, 0).p, 1)
   assert.deepEqual([0.5, 0.2, 0.19].map(tier), ['often', 'some', 'rare'])
 })
 const res = (m) => ({
