@@ -22,7 +22,7 @@ const index = {}, tiles = new Set()
 const list = JSON.parse(await readFile('geo/list.json', 'utf8')).filter(([, , s]) => s[0] === 'S')
 const box = '(37.36,126.78,37.78,127.22)'
 const all = await over(`(node[natural=peak][name]${box};node[railway=station][name]${box};);out;`)
-const save = async () => { say('타일', tiles.size); await save()
+const save = async () => { await writeFile('out/geo/index.json', JSON.stringify(index, null, 1)); await writeFile('out/geo/log.txt', log.join('\n')) }
 for (const [name, peak, start] of list) {
   if (late()) { say('시간이 다 되어 멈춤', name); break }
   const P = new RegExp(`^(${peak})$`), S = new RegExp(`^${start.slice(1)}(역)?$`)
