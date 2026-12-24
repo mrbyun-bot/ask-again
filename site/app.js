@@ -10,6 +10,15 @@ const day = (s) => { const [, m, d] = s.split('-'); return `${+m}월 ${+d}일` }
 const brandUrl = (b) => `https://www.genrank.com/ko-kr/e/${encodeURIComponent(b.slug)}`
 const join = (list) => list.map((b) => b.name).join(', ')
 
+const POINTS = [
+  ['software-', '가격, 쓸 수 있는 기기, 자료를 다른 앱으로 옮기는 방법'],
+  ['services-financial', '연회비, 혜택을 받는 조건, 월 한도'],
+  ['services-', '비용, 추가금이 붙는 경우, 문제가 생겼을 때 보상'],
+  ['products-pets', '가격, 원료와 성분, 맞지 않는 경우'],
+  ['products-baby-diapering', '가격, 원료와 성분, 맞지 않는 경우'],
+  ['', '가격, 유지비, 고장 났을 때 수리받는 방법'],
+]
+
 function row(b, r) {
   const n = Math.round(r.p * 10), lo = Math.floor(r.lo * 10), hi = Math.ceil(r.hi * 10)
   const ticks = el('span', { className: 'ticks', ariaHidden: 'true' })
@@ -50,7 +59,7 @@ function draw() {
     el('ol', { className: 'names' }, ...missed.map((x) => row(x.b, x.r)))] : []))
 
   const short = [...seen, ...missed].sort((a, b) => b.r.p - a.r.p).slice(0, 5).map((x) => x.b)
-  $('next').textContent = `${q.cat} 고르는 중이야. 내 조건은 "${q.text}"와 같아. 비교할 이름: ${join(short)}. 가격, 유지비, 고장 났을 때 수리받는 방법, 단점으로 나눠서 비교해 줘. 근거가 된 주소를 함께 적고, 확인하지 못한 내용은 모른다고 써 줘.`
+  $('next').textContent = `${q.cat} 고르는 중이야. 내 조건은 "${q.text}"와 같아. 비교할 이름: ${join(short)}. ${POINTS.find(([k]) => q.key.startsWith(k))[1]}, 단점으로 나눠서 비교해 줘. 근거가 된 주소를 함께 적고, 확인하지 못한 내용은 모른다고 써 줘.`
   $('source').textContent = `GenRank.com에서 ${q.cat} 원문 보기`
   $('source').href = `https://www.genrank.com/ko-kr/c/${encodeURIComponent(q.key)}`
 }
