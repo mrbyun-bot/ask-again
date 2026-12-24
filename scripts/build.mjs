@@ -14,13 +14,14 @@ const word = { often: '절반 넘게 나옴', some: '가끔 나옴', rare: '거�
 const links = (now, up) => data.categories.map((c) => c === now
   ? `<b aria-current="page">${esc(c.name)}</b>` : `<a href="${up}c/${esc(c.key)}/">${esc(c.name)}</a>`).join('\n')
 
+// 순위표가 되지 않도록 10개만, 많이 나온 차례가 아니라 이름 차례로 싣습니다.
 function table(c) {
-  const rows = c.brands.map((b) => {
+  const rows = c.brands.slice(0, 10).sort((a, b) => a.name.localeCompare(b.name, 'ko')).map((b) => {
     const r = rate(b)
     return `<tr><th scope="row"><a href="https://www.genrank.com/ko-kr/e/${encodeURIComponent(b.slug)}">${esc(b.name)}</a></th><td>${r.n}번 중 ${r.m}번</td><td>${Math.round(r.p * 100)}%</td><td>${word[tier(r.p)]}</td></tr>`
   }).join('\n')
   return `<section class="record"><h2>${esc(c.name)} 추천을 물었을 때 나온 이름</h2>
-<p>${day(c.from)} 주부터 ${day(c.to)} 주까지 AI ${c.ai.length}곳(${c.ai.map(esc).join(', ')})이 이 분야 질문에 답한 ${c.brands[0].n}건을 셌습니다. 많이 나온 이름 ${c.brands.length}개만 싣습니다.</p>
+<p>${day(c.from)} 주부터 ${day(c.to)} 주까지 AI ${c.ai.length}곳(${c.ai.map(esc).join(', ')})이 이 분야 질문에 답한 ${c.brands[0].n}건을 셌습니다. 자주 나온 이름 가운데 10개까지만 이름 차례로 싣습니다. 순위는 GenRank.com에서 봐 주세요.</p>
 <table><thead><tr><th scope="col">이름</th><th scope="col">나온 횟수</th><th scope="col">비율</th><th scope="col">다시 물으면</th></tr></thead><tbody>
 ${rows}
 </tbody></table><p><a href="${catUrl(c)}">GenRank.com에서 ${esc(c.name)} 순위와 질문 원문 보기</a></p></section>`
