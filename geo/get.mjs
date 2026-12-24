@@ -5,8 +5,8 @@ const NEAR = { 설악산:[38.119,128.465],한라산:[33.362,126.533],지리산:[
 const log = [], say = (...a) => { const t = a.join(' '); log.push(t); console.log(t) }
 const T0 = Date.now(), late = () => Date.now() - T0 > 13 * 60000
 async function over(q) {
-  for (let i = 0; i < 3 && !late(); i++) {
-    await wait(i ? 25 * i : 3); const t = Date.now()
+  for (let i = 0; i < 5 && !late(); i++) {
+    await wait(i ? 50 * i : 3); const t = Date.now()
     try {
       const r = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', headers: { ...UA, 'content-type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent('[out:json][timeout:40];' + q), signal: AbortSignal.timeout(60000) })
       const body = await r.text(); say(r.status, Date.now() - t, 'ms', body.length)
@@ -17,19 +17,19 @@ async function over(q) {
 }
 const pt = (e) => ({ name: e.tags?.name, ele: e.tags?.ele, lat: e.lat ?? e.center?.lat, lon: e.lon ?? e.center?.lon })
 const km = (a, b) => Math.hypot((a.lat - b.lat) * 111.2, (a.lon - b.lon) * 88.5)
-await mkdir('out/geo2', { recursive: true })
+await mkdir('out/geo3', { recursive: true })
 const index = {}, tiles = new Set()
-const save = async () => { await writeFile('out/geo2/index.json', JSON.stringify(index, null, 1)); await writeFile('out/geo2/log.txt', log.join('\n')) }
+const save = async () => { await writeFile('out/geo3/index.json', JSON.stringify(index, null, 1)); await writeFile('out/geo3/log.txt', log.join('\n')) }
 for (const [name, P, S] of JSON.parse(await readFile('geo/more.json', 'utf8'))) {
   if (late()) { say('시간이 다 되어 멈춤', name); break }
   const best = { p: { name: P[0], ele: P[2], lat: P[3], lon: P[4] }, s: { name: S[0], lat: S[3], lon: S[4] } }
   index[name] = { best }; say(name)
   const m = 0.012, b = [Math.min(best.p.lat, best.s.lat) - m, Math.min(best.p.lon, best.s.lon) - m, Math.max(best.p.lat, best.s.lat) + m, Math.max(best.p.lon, best.s.lon) + m]
   const ways = await over(`way[highway][highway!~"motorway|trunk|construction|proposed|raceway"][foot!=no][access!~"private|no"](${b});out geom;`)
-  await writeFile(`out/geo2/${name}.json.gz`, gzipSync(JSON.stringify(ways.map((w) => ({ h: w.tags.highway, n: w.nodes, g: w.geometry.map((g) => [+g.lat.toFixed(6), +g.lon.toFixed(6)]) })))))
+  await writeFile(`out/geo3/${name}.json.gz`, gzipSync(JSON.stringify(ways.map((w) => ({ h: w.tags.highway, n: w.nodes, g: w.geometry.map((g) => [+g.lat.toFixed(6), +g.lon.toFixed(6)]) })))))
   index[name].ways = ways.length; await save()
   const z = 14, X = (lon) => Math.floor((lon + 180) / 360 * 2 ** z), Y = (lat) => { const r = lat * Math.PI / 180; return Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * 2 ** z) }
   for (let x = X(b[1]); x <= X(b[3]); x++) for (let y = Y(b[2]); y <= Y(b[0]); y++) tiles.add(`${x}_${y}`)
 }
-for (const t of tiles) { const [x, y] = t.split('_'); const r = await fetch(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/${x}/${y}.png`); if (r.ok) await writeFile(`out/geo2/${t}.png`, Buffer.from(await r.arrayBuffer())) }
+for (const t of tiles) { const [x, y] = t.split('_'); const r = await fetch(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/${x}/${y}.png`); if (r.ok) await writeFile(`out/geo3/${t}.png`, Buffer.from(await r.arrayBuffer())) }
 say('타일', tiles.size); await save()
