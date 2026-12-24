@@ -1,17 +1,16 @@
-name: probe
-on: { push: { branches: [probe], paths: ['probe/**'] } }
+name: geo
+on: { push: { branches: [probe], paths: ['geo/**'] } }
 permissions: { contents: write }
 jobs:
-  probe:
+  geo:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: node probe/run.mjs
-        env: { GENRANK_API_KEY: '${{ secrets.GENRANK_API_KEY }}' }
+      - run: node geo/get.mjs
       - run: |
           git config user.name github-actions
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add out && git commit -m "검증 결과" && git push
+          git add out && git commit -m "등산로 자료" && git push
