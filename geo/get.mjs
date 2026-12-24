@@ -17,27 +17,19 @@ async function over(q) {
 }
 const pt = (e) => ({ name: e.tags?.name, ele: e.tags?.ele, lat: e.lat ?? e.center?.lat, lon: e.lon ?? e.center?.lon })
 const km = (a, b) => Math.hypot((a.lat - b.lat) * 111.2, (a.lon - b.lon) * 88.5)
-await mkdir('out/geo', { recursive: true })
+await mkdir('out/geo2', { recursive: true })
 const index = {}, tiles = new Set()
-const list = JSON.parse(await readFile('geo/list.json', 'utf8')).filter(([, , s]) => s[0] === 'S')
-const box = '(37.36,126.78,37.78,127.22)'
-const all = await over(`(node[natural=peak][name]${box};node[railway=station][name]${box};);out;`)
-const save = async () => { await writeFile('out/geo/index.json', JSON.stringify(index, null, 1)); await writeFile('out/geo/log.txt', log.join('\n')) }
-for (const [name, peak, start] of list) {
+const save = async () => { await writeFile('out/geo2/index.json', JSON.stringify(index, null, 1)); await writeFile('out/geo2/log.txt', log.join('\n')) }
+for (const [name, P, S] of JSON.parse(await readFile('geo/more.json', 'utf8'))) {
   if (late()) { say('시간이 다 되어 멈춤', name); break }
-  const P = new RegExp(`^(${peak})$`), S = new RegExp(`^${start.slice(1)}(역)?$`)
-  const peaks = all.filter((e) => e.tags.natural === 'peak' && P.test(e.tags.name)).map(pt), starts = all.filter((e) => e.tags.railway === 'station' && S.test(e.tags.name)).map(pt)
-  let best = null
-  for (const p of peaks) for (const s of starts) { const d = km(p, s); if (!best || d < best.d) best = { p, s, d } }
-  index[name] = { peaks: peaks.slice(0, 8), starts: starts.slice(0, 12), best }
-  say(name, best ? `${best.s.name} → ${best.p.name} ${best.p.ele} ${best.d.toFixed(1)}km` : '못 찾음')
-  if (!best || best.d > 9) continue
+  const best = { p: { name: P[0], ele: P[2], lat: P[3], lon: P[4] }, s: { name: S[0], lat: S[3], lon: S[4] } }
+  index[name] = { best }; say(name)
   const m = 0.012, b = [Math.min(best.p.lat, best.s.lat) - m, Math.min(best.p.lon, best.s.lon) - m, Math.max(best.p.lat, best.s.lat) + m, Math.max(best.p.lon, best.s.lon) + m]
   const ways = await over(`way[highway][highway!~"motorway|trunk|construction|proposed|raceway"][foot!=no][access!~"private|no"](${b});out geom;`)
-  await writeFile(`out/geo/${name}.json.gz`, gzipSync(JSON.stringify(ways.map((w) => ({ h: w.tags.highway, n: w.nodes, g: w.geometry.map((g) => [+g.lat.toFixed(6), +g.lon.toFixed(6)]) })))))
+  await writeFile(`out/geo2/${name}.json.gz`, gzipSync(JSON.stringify(ways.map((w) => ({ h: w.tags.highway, n: w.nodes, g: w.geometry.map((g) => [+g.lat.toFixed(6), +g.lon.toFixed(6)]) })))))
   index[name].ways = ways.length; await save()
   const z = 14, X = (lon) => Math.floor((lon + 180) / 360 * 2 ** z), Y = (lat) => { const r = lat * Math.PI / 180; return Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * 2 ** z) }
   for (let x = X(b[1]); x <= X(b[3]); x++) for (let y = Y(b[2]); y <= Y(b[0]); y++) tiles.add(`${x}_${y}`)
 }
-for (const t of tiles) { const [x, y] = t.split('_'); const r = await fetch(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/${x}/${y}.png`); if (r.ok) await writeFile(`out/geo/${t}.png`, Buffer.from(await r.arrayBuffer())) }
+for (const t of tiles) { const [x, y] = t.split('_'); const r = await fetch(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/${x}/${y}.png`); if (r.ok) await writeFile(`out/geo2/${t}.png`, Buffer.from(await r.arrayBuffer())) }
 say('타일', tiles.size); await save()
