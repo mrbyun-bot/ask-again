@@ -46,7 +46,7 @@ function draw() {
     el('p', { textContent: `${lost.join(', ')}. 이 질문에서 많이 나온 이름 ${q.brands.length}개 안에 없습니다. 드물게 나오는 이름이거나 표기가 다를 수 있습니다. 없는 이름을 AI가 지어냈을 수도 있으니, 실제로 있는지부터 확인해 보세요.` })] : []))
 
   const missed = all.filter((x) => tier(x.r.p) !== 'rare' && !seen.some((s) => s.b === x.b)).sort((a, b) => b.r.p - a.r.p).slice(0, 3)
-  $('missed').replaceChildren(...(missed.length ? [el('h3', { textContent: '이 답에는 없지만 자주 나오는 이름' }),
+  $('missed').replaceChildren(...(missed.length ? [el('h3', { textContent: '이 답에는 없지만 다른 때 나온 이름' }),
     el('ol', { className: 'names' }, ...missed.map((x) => row(x.b, x.r)))] : []))
 
   const short = [...seen, ...missed].sort((a, b) => b.r.p - a.r.p).slice(0, 5).map((x) => x.b)
@@ -90,7 +90,7 @@ $('example').addEventListener('click', async () => {
   const x = data.questions.find((x) => x.slug === key) ?? data.questions[0], b = x.brands
   const p = [b[0], b[Math.floor(b.length * 0.3)], b[Math.floor(b.length * 0.6)], b[b.length - 1]]
   $('asked').value = x.text
-  $('text').value = `(예시로 만든 글) 네 가지를 추천합니다.\n\n1. ${p[0].name}: 가장 무난한 선택입니다.\n2. ${p[1].name}: 비슷한 값에서 견줘 볼 만합니다.\n3. ${p[2].name}: 써 본 사람이 많지는 않습니다.\n4. ${p[3].name}: 값이 가장 눈에 띕니다.`
+  $('text').value = `(예시로 만든 글) 이런 제품이 있습니다.\n\n${p.map((b, i) => `${i + 1}. ${b.name}`).join('\n')}`
   submit()
 })
 $('copy').addEventListener('click', async () => {

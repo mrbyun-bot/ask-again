@@ -62,3 +62,17 @@ test('지역 질문과 끝난 질문은 빼고, 공개된 질문을 먼저 고�
   assert.deepEqual(choose([q('a'), q('b', { gate: { published: true } }), q('c', { region_id: 'seoul' }), q('d', { status: 'retired' })]).map((x) => x.slug), ['b', 'a'])
   assert.deepEqual(choose([q('a', { region_id: 'kr' }), q('b', { region_id: 'kr' }), q('c', { region_id: 'seoul' })]).map((x) => x.slug), ['a', 'b'])
 })
+test('한글과 영문 표기를 이어 줍니다', () => {
+  assert.deepEqual(names('로얄 캐닌 키튼 말고 로얄캐닌', [B('Royal Canin')]), ['Royal Canin', 'Royal Canin'])
+  assert.deepEqual(names('갤럭시 S26 울트라', [B('삼성 갤럭시 S26 울트라')]), ['삼성 갤럭시 S26 울트라'])
+  assert.deepEqual(names('Galaxy A375', [B('삼성 갤럭시 A37')]), [])
+  assert.deepEqual(names('노션과 원노트', [B('Notion'), B('Microsoft OneNote')]), ['Notion'])
+})
+test('실제 자료가 있으면 숫자가 서로 맞는지 봅니다', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const raw = await readFile('data/latest.json', 'utf8').catch(() => null)
+  for (const q of raw ? JSON.parse(raw).questions : []) {
+    assert.equal(q.ai.reduce((a, x) => a + x.n, 0), q.n)
+    for (const b of q.brands) { assert.equal(b.by.reduce((a, x) => a + x, 0), b.m); assert.ok(b.by.every((m, i) => m <= q.ai[i].n)) }
+  }
+})

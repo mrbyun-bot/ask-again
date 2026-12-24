@@ -10,10 +10,26 @@ function squash(text) {
   return { s, at }
 }
 
+// 기록에는 한글 이름과 영문 이름이 섞여 있어, 같은 말을 서로 바꿔 가며 찾습니다.
+const SAME = `삼성전자=samsungelectronics 삼성=samsung 갤럭시=galaxy 애플워치=applewatch 애플=apple 아이폰=iphone 맥북에어=macbookair 가민=garmin 포러너=forerunner 어프로치=approach
+레노버=lenovo 샤오미=xiaomi 구글=google 픽셀=pixel 프로맥스=promax 프로=pro 울트라=ultra 다이슨=dyson 드리미=dreame 로보락=roborock 필립스=philips 브레빌=breville 드롱기=delonghi 밤비노플러스=bambinoplus
+로얄캐닌=royalcanin 힐스=hills 오리젠=orijen 아카나=acana 부가부=bugaboo 폭스=fox 조이=joie 뉴나=nuna 줄즈=joolz 스토케=stokke 싸이벡스=cybex 팸퍼스=pampers 하기스=huggies 타포=tapo
+샘소나이트=samsonite 쌤소나이트=samsonite 아메리칸투어리스터=아메리칸투어리스트 americantourister=아메리칸투어리스트 노션=notion 옵시디언=obsidian 원노트=onenote 구글킵=googlekeep 애플메모=applenotes 굿노트=goodnotes 노타빌리티=notability 삼성노트=samsungnotes 클로바노트=clovanote 노트북lm=notebooklm
+비트워든=bitwarden 원패스워드=1password 프로톤패스=protonpass 노드패스=nordpass 대시레인=dashlane`.split(/\s+/).map((x) => x.split('='))
+
+// 상품 이름이면서 흔한 낱말이라, 글에 있어도 그 상품을 말한 것인지 알 수 없는 이름입니다.
+const COMMON = new Set(['메모', '기록', '노트', '메모장', '정수기', '매트리스', '토퍼', '유모차', '캐리어', '트래블카드'])
+const cache = new Map()
 function aliases(name) {
-  const parts = [name, name.replace(/\([^)]*\)/g, '')]
-  for (const m of name.matchAll(/\(([^)]+)\)/g)) parts.push(m[1])
-  return [...new Set(parts.map((p) => squash(p).s))].filter((p) => p.length >= 2)
+  if (cache.has(name)) return cache.get(name)
+  const parts = [name.replace(/\([^)]*\)/g, ''), name, ...[...name.matchAll(/\(([^)]+)\)/g)].map((m) => m[1]).filter((x) => !/브랜드|화소/.test(x))]
+  const out = new Set(parts.map((p) => squash(p).s.replace(/(시리즈|계열|series)$/, '')))
+  for (const [ko, en] of SAME) for (const p of [...out]) for (const [a, b] of [[ko, en], [en, ko]]) if (p.includes(a) && out.size < 60) out.add(p.replace(a, b))
+  // 답에서는 회사 이름을 빼고 "갤럭시 S26"처럼 쓰는 일이 많습니다.
+  for (const p of [...out]) { const r = p.replace(/^(삼성전자|삼성|samsung|애플|apple|구글|google)/, ''); if (r !== p && r.length >= 5) out.add(r) }
+  const list = [...out].filter((p) => p.length >= 2 && !COMMON.has(p))
+  cache.set(name, list)
+  return list
 }
 
 const LATIN = /[a-z0-9]/
