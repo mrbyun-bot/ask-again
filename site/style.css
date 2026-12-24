@@ -1,0 +1,53 @@
+:root{--ink:#17324d;--text:#1c2530;--soft:#566372;--line:#cfd7df;--sheet:#f3f6f9;--warn:#8a3b12}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--text);background:#fff;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header,main,footer{max-width:760px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px;font-size:15px;color:var(--soft)}
+header>a{font-weight:700;color:var(--ink);text-decoration:none;font-size:17px}
+a{color:var(--ink);text-underline-offset:3px}
+h1{font-size:clamp(30px,7.4vw,50px);line-height:1.22;letter-spacing:-.03em;color:var(--ink);margin:34px 0 14px}
+h2{font-size:25px;line-height:1.35;letter-spacing:-.02em;color:var(--ink);margin:0 0 12px}
+h3{font-size:19px;color:var(--ink);margin:36px 0 4px}
+.lead{margin:0 0 26px;max-width:36em}
+.note{font-size:15px;color:var(--soft);margin:8px 0}
+.sample{border-left:4px solid var(--warn);padding:4px 12px;color:var(--warn)}
+label{font-weight:700;display:block;margin-bottom:6px}
+textarea{width:100%;font:inherit;padding:14px;border:1.5px solid var(--ink);border-radius:4px;resize:vertical;background:#fff;color:inherit}
+textarea::placeholder{color:#6b7785}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:12px}
+button{font:inherit;font-weight:700;min-height:48px;padding:0 20px;border:1.5px solid var(--ink);border-radius:4px;background:var(--ink);color:#fff;cursor:pointer}
+button.plain{background:#fff;color:var(--ink)}
+button:hover{background:#0f2438;color:#fff}
+:focus-visible{outline:3px solid #2f7fd1;outline-offset:2px}
+#message{color:var(--warn);font-weight:700;margin:14px 0}
+#message:empty{display:none}
+#result{margin-top:44px;outline:none;scroll-margin-top:12px}
+#verdict{font-size:clamp(24px,5.4vw,33px)}
+.pickers{display:flex;flex-wrap:wrap;gap:10px 22px;margin:14px 0}
+.pickers label{font-weight:400;font-size:15px;margin:0}
+select{font:inherit;min-height:44px;max-width:100%;padding:0 8px;border:1px solid var(--soft);border-radius:4px;background:#fff;color:inherit}
+.sheet{background:var(--sheet);padding:20px 22px;max-height:430px;overflow:auto}
+#paper{white-space:pre-wrap;margin:0;color:#65717e}
+#paper mark{background:none;color:var(--ink);font-weight:800;font-size:1.12em}
+#paper mark.some{color:#4d6d8c;font-weight:600}
+#paper mark.rare{color:#697d91;font-weight:400;text-decoration:line-through;text-decoration-thickness:1px}
+.names{list-style:none;margin:10px 0 0;padding:0}
+.names li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:13px 0;border-top:1px solid var(--line)}
+.names a{font-weight:700;text-decoration:none}
+.names a:hover{text-decoration:underline}
+.times{text-align:right;white-space:nowrap}
+.ticks{display:flex;gap:4px;grid-column:1/-1;margin:5px 0 2px}
+.ticks i{flex:1;max-width:44px;height:12px;border:1px solid #9fb0c0}
+.ticks i.on{background:var(--ink);border-color:var(--ink)}
+.ticks i.may{background:repeating-linear-gradient(135deg,#9fb6cb 0 3px,#fff 3px 6px)}
+.names small{grid-column:1/-1;font-size:14px;color:var(--soft)}
+blockquote{margin:10px 0;padding:14px 18px;border:1px solid var(--line);white-space:pre-wrap}
+.record,.cats,.how{margin-top:56px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:9px 8px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+tbody th{font-weight:600}
+.cats nav{display:flex;flex-wrap:wrap;gap:2px 18px}
+.cats nav>*{padding:7px 0}
+footer{margin-top:60px;padding-top:20px;padding-bottom:50px;font-size:15px;color:var(--soft);border-top:1px solid var(--line)}
+@media(max-width:480px){table{font-size:14.5px}h1{margin-top:20px}.ticks i{height:14px}}

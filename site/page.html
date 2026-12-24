@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+{{robots}}
+<link rel="canonical" href="{{url}}">
+<link rel="icon" href="{{up}}icon.svg">
+<link rel="stylesheet" href="{{up}}style.css">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{desc}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="https://mrbyun-bot.github.io/ask-again/og.png">
+</head>
+<body data-up="{{up}}" data-key="{{key}}">
+<header><a href="{{up}}">다시 물으면</a><span>출처: <a href="https://www.genrank.com/ko-kr">GenRank.com</a></span></header>
+<main>
+<h1>{{h1}}</h1>
+<p class="lead">{{lead}}</p>
+{{notice}}
+<form id="ask">
+<label for="text">AI에게 받은 답</label>
+<textarea id="text" rows="9" maxlength="20000" placeholder="AI가 추천해 준 글을 여기에 그대로 붙여 넣으세요"></textarea>
+<div class="row">
+<button type="submit">다시 나올지 보기</button>
+<button type="button" id="example" class="plain">예시 글 넣기</button>
+</div>
+<p class="note">붙여 넣은 글은 이 화면에서만 읽고 어디에도 보내지 않습니다.</p>
+</form>
+<p id="message" role="status"></p>
+<noscript><p>붙여 넣기 기능은 자바스크립트를 켜야 쓸 수 있습니다. 분야별 기록은 아래에서 볼 수 있습니다.</p></noscript>
+<section id="result" hidden tabindex="-1" aria-labelledby="verdict">
+<h2 id="verdict"></h2>
+<div class="pickers">
+<label>분야 <select id="cat"></select></label>
+<label>물어본 AI <select id="ai"></select></label>
+</div>
+<div class="sheet"><p id="paper"></p></div>
+<h3>10번 다시 묻는다면</h3>
+<p class="note" id="basis"></p>
+<ol id="names" class="names"></ol>
+<div id="lost"></div>
+<div id="missed"></div>
+<h3>이대로 다시 물어보세요</h3>
+<p class="note">위에서 고른 후보를 한 번에 견주는 질문입니다. 자주 나온다고 좋은 제품인 것은 아니어서, 마지막은 직접 견줘 보셔야 합니다.</p>
+<blockquote id="next"></blockquote>
+<div class="row"><button type="button" id="copy">질문 복사하기</button> <a id="source"></a></div>
+</section>
+{{record}}
+<section class="cats"><h2>기록이 있는 분야 {{count}}개</h2><nav aria-label="분야">
+{{links}}
+</nav></section>
+<section class="how"><h2>이 숫자가 뜻하는 것</h2>
+<p>GenRank.com은 같은 분야의 질문을 여러 AI에 되풀이해 묻고 답에 나온 이름을 기록합니다. 이 도구는 최근 4주 답변 가운데 그 이름이 나온 답변의 비율을 씁니다. 회원님이 물은 문장과 똑같은 질문의 비율은 아닙니다.</p>
+<p>답변 수가 적으면 우연이 섞이므로 “10번 중 3~6번”처럼 폭을 함께 적습니다(95% 신뢰구간). 자주 나온다는 것은 AI가 자주 말한다는 뜻일 뿐, 품질이 좋거나 많이 팔린다는 뜻이 아닙니다.</p></section>
+</main>
+<footer><p>출처: <a href="https://www.genrank.com/ko-kr">GenRank.com</a>. {{fetched}}에 받은 자료입니다. 이 사이트는 GenRank.com이 만들거나 보증한 것이 아닙니다.</p>
+<p><a href="https://github.com/mrbyun-bot/ask-again">만든 방법과 코드</a></p></footer>
+<script type="module" src="{{up}}app.js"></script>
+</body>
+</html>
