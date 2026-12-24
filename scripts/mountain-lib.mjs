@@ -27,6 +27,7 @@ export function times(text, names) {
       let end = Math.min(t.length, i + 170)
       for (const o of names) { if (o.includes(n) || n.includes(o)) continue; const j = t.indexOf(o, i + n.length); if (j > 0 && j < end) end = j }
       const part = t.slice(i + n.length, end), a = part.match(T); if (!a) continue
+      if (/남(고|아|은|으)/.test(part.slice(Math.max(0, a.index - 10), a.index))) continue // 정상까지 남은 시간
       const rest = part.slice(a.index + a[0].length), r = rest.match(/^\s?(?:~|∼|-|–|에서)\s?/), b = r && rest.slice(r[0].length).match(T)
       let lo = one(a), hi = b && b.index === 0 ? one(b) : lo
       const bare = part.slice(Math.max(0, a.index - 6), a.index).match(/(\d+(?:\.\d+)?)\s?(?:~|∼|-|–)\s?$/) // "1~2시간"
