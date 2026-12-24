@@ -26,9 +26,9 @@ function draw() {
   const all = cat.brands.map((b) => ({ b, r: rate(b, ai) })).filter((x) => x.r)
 
   $('verdict').textContent = !seen.length ? `${cat.name} 기록에서 아는 이름을 찾지 못했습니다`
-    : often.length === seen.length ? `${seen.length}개 모두 다시 물어도 절반 넘게 나오는 이름입니다`
+    : often.length === seen.length ? `${seen.length > 1 ? `${seen.length}개 모두` : '찾은 이름 1개는'} 다시 물어도 절반 넘게 나옵니다`
     : often.length ? `${seen.length}개 중 ${often.length}개만 다시 물어도 절반 넘게 나옵니다`
-    : `${seen.length}개 모두 다시 물으면 안 나올 때가 더 많습니다`
+    : `${seen.length > 1 ? `${seen.length}개 모두` : '찾은 이름 1개는'} 다시 물으면 안 나올 때가 더 많습니다`
 
   const paper = $('paper'); paper.replaceChildren(); let at = 0
   for (const h of hits) {
