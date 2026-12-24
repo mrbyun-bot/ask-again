@@ -1,0 +1,92 @@
+[
+ {
+  "key": "products-home-air",
+  "name": "공기청정기 및 냉난방 가전",
+  "questions": []
+ },
+ {
+  "key": "products-home-vacuums",
+  "name": "청소기 및 로봇청소기",
+  "questions": []
+ },
+ {
+  "key": "products-electronics-computers",
+  "name": "컴퓨터 및 노트북",
+  "questions": []
+ },
+ {
+  "key": "products-electronics-wearables",
+  "name": "웨어러블 및 스마트워치",
+  "questions": []
+ },
+ {
+  "key": "products-electronics-phones",
+  "name": "스마트폰 및 태블릿",
+  "questions": []
+ },
+ {
+  "key": "products-baby-safety",
+  "name": "베이비 모니터 및 안전용품",
+  "questions": []
+ },
+ {
+  "key": "products-home-coffee-machines",
+  "name": "커피머신",
+  "questions": []
+ },
+ {
+  "key": "products-home-water-purifiers",
+  "name": "정수기",
+  "questions": []
+ },
+ {
+  "key": "products-home-mattresses",
+  "name": "매트리스",
+  "questions": []
+ },
+ {
+  "key": "products-baby-strollers",
+  "name": "유모차 및 카시트",
+  "questions": []
+ },
+ {
+  "key": "products-baby-diapering",
+  "name": "기저귀 및 물티슈",
+  "questions": []
+ },
+ {
+  "key": "products-pets-dog-food",
+  "name": "강아지 사료 및 간식",
+  "questions": []
+ },
+ {
+  "key": "products-pets-cat-food",
+  "name": "고양이 사료 및 간식",
+  "questions": []
+ },
+ {
+  "key": "products-fashion-luggage",
+  "name": "캐리어 및 여행가방",
+  "questions": []
+ },
+ {
+  "key": "services-financial-creditcards",
+  "name": "신용카드",
+  "questions": []
+ },
+ {
+  "key": "services-logistics",
+  "name": "이사 및 물류 서비스",
+  "questions": []
+ },
+ {
+  "key": "software-productivity-notes",
+  "name": "메모 및 노트 앱",
+  "questions": []
+ },
+ {
+  "key": "software-security-passwords",
+  "name": "비밀번호 관리자",
+  "questions": []
+ }
+]
