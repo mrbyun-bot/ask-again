@@ -1,7 +1,7 @@
 // 고른 분야에서 사람들이 많이 묻는 질문의 4주 기록을 받습니다. 키는 환경 변수로만 받습니다.
 // 하루 한도에 닿으면 받은 데까지 저장하고, 다음 날 남은 질문을 이어서 받습니다.
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { plan, shrink } from './lib.mjs'
+import { choose, plan, shrink } from './lib.mjs'
 
 const BASE = 'https://www.genrank.com/api/v2'
 const KEY = process.env.GENRANK_API_KEY
@@ -35,10 +35,11 @@ try {
   for (const [key, name] of Object.entries(categories)) {
     if (lists.some((l) => l.key === key)) continue
     const { questions } = await get(`/categories/${key}/questions`, { limit: 200 })
-    const open = questions.filter((q) => q.status === 'active' && !q.region_id && q.gate?.published && q.weeks_measured >= 4)
-    open.sort((a, b) => (b.rank?.score ?? 0) - (a.rank?.score ?? 0))
-    lists.push({ key, name, questions: open.slice(0, 8).map((q) => q.slug) })
-    console.log(`${name}: 쓸 수 있는 질문 ${open.length}개`)
+    if (!lists.length && questions[0]) console.log('첫 질문의 형태:', JSON.stringify(questions[0]))
+    const picked = choose(questions)
+    console.log(`${name}: 질문 ${questions.length}개 중 ${picked.length}개 고름`)
+    if (!picked.length) continue
+    lists.push({ key, name, questions: picked.map((q) => q.slug) })
     await save('data/questions.json', lists)
   }
   for (const job of plan(lists, have.questions, today, perCategory)) {

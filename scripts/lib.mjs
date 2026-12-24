@@ -28,3 +28,12 @@ export function plan(lists, have, today, per) {
   })
   return jobs.sort((a, b) => a.round - b.round)
 }
+
+// 지금 측정 중인 전국 질문을 고릅니다. 기록이 공개되고 오래 잰 질문, 많이 묻는 질문이 먼저입니다.
+export function choose(questions, count = 8) {
+  const regions = Object.entries(Object.groupBy(questions, (q) => String(q.region_id ?? '')))
+  const home = regions.some(([r]) => r === '') ? '' : regions.sort((a, b) => b[1].length - a[1].length)[0]?.[0]
+  const rank = (q) => [q.gate?.published ? 1 : 0, Math.min(4, q.weeks_measured ?? 0), q.rank?.score ?? 0]
+  return questions.filter((q) => q.status !== 'retired' && String(q.region_id ?? '') === home)
+    .sort((a, b) => { const x = rank(a), y = rank(b); return y[0] - x[0] || y[1] - x[1] || y[2] - x[2] }).slice(0, count)
+}

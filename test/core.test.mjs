@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { find, guess, rate, tier, unknown } from '../site/core.js'
-import { plan, shrink } from '../scripts/lib.mjs'
+import { choose, plan, shrink } from '../scripts/lib.mjs'
 
 const B = (name, m = 5, n = 10) => ({ name, slug: name, m, n, by: [[m, n]] })
 const names = (t, b) => find(t, b).map((h) => b[h.i].name)
@@ -56,4 +56,9 @@ test('못 받은 질문부터 분야를 돌아가며 받습니다', () => {
   const l = [{ key: 'a', questions: ['a1', 'a2'] }, { key: 'b', questions: ['b1', 'b2'] }]
   const have = [{ slug: 'a1', fetched: '2026-12-23' }, { slug: 'b1', fetched: '2026-12-10' }]
   assert.deepEqual(plan(l, have, '2026-12-24', 2).map((j) => j.slug), ['a2', 'b2', 'b1'])
+})
+test('지역 질문과 끝난 질문은 빼고, 공개된 질문을 먼저 고릅니다', () => {
+  const q = (slug, o) => ({ slug, status: 'active', region_id: null, weeks_measured: 4, ...o })
+  assert.deepEqual(choose([q('a'), q('b', { gate: { published: true } }), q('c', { region_id: 'seoul' }), q('d', { status: 'retired' })]).map((x) => x.slug), ['b', 'a'])
+  assert.deepEqual(choose([q('a', { region_id: 'kr' }), q('b', { region_id: 'kr' }), q('c', { region_id: 'seoul' })]).map((x) => x.slug), ['a', 'b'])
 })
