@@ -15,7 +15,7 @@ const get = async (slug, more = '') => {
 const picked = (slug, x) => {
   const all = x.entities.map((e) => e.name), no = slug === SLUGS[0] ? warned(x.response_text ?? '', all) : []
   if (no.length) console.log(`${x.model_id}: 초보에게 힘들다고 한 곳 ${no.join(', ')}`)
-  return all.filter((n) => !no.includes(n))
+  return all.filter((n) => !no.some((w) => n.includes(w))) // "북한산"이 힘들다고 했으면 "북한산 백운대"도 뺍니다
 }
 for (const slug of SLUGS) {
   const d = await get(slug)
